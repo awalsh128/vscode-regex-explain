@@ -229,11 +229,11 @@ After checking that CI passed on the commit, a run:
 1. Computes the version from the commits since the last `v*` tag. Without `fix` or `feat` commits it
    publishes nothing.
 2. Tags `vX.Y.Z` and creates a GitHub release with the notes and the packaged VSIX.
-3. Publishes that release's VSIX to the Visual Studio Marketplace and Open VSX with
-   `vsce publish --oidc` and `ovsx publish --trusted-publishing`, at the version of the newest `v*`
-   tag on the commit, with `--skip-duplicate` so a registry that already has it is skipped. After a
-   partial failure, use **Re-run failed jobs**: the commit already carries the tag, so the rerun
-   publishes it to the remaining registries.
+3. Publishes that release's VSIX to Open VSX and the Visual Studio Marketplace with
+   [HaaLeo/publish-vscode-extension](https://github.com/HaaLeo/publish-vscode-extension), at the
+   version of the newest `v*` tag on the commit, skipping a registry that already has it. The job
+   checks out and installs nothing. After a partial failure, use **Re-run failed jobs**: the commit
+   already carries the tag, so the rerun publishes it to the remaining registries.
 4. For a release (not a pre-release), starts
    [publish-library.yml](.github/workflows/publish-library.yml) with the tag, which publishes the
    library to npm at the same version.
@@ -247,8 +247,8 @@ short-lived credentials. Each registry must list this repository, the workflow f
 | Registry            | Workflow                | Where to configure it                                                                                                                                                                                                |
 | ------------------- | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | npm                 | `publish-library.yml`   | The package's settings on npmjs.com ([npm trusted publishing](https://docs.npmjs.com/trusted-publishers)). Trusted publishers are set on an existing package, so a new package's first version is published by hand. |
-| VS Code Marketplace | `publish-extension.yml` | The `awalsh128` publisher's trusted publishers; `vsce publish --oidc` exchanges the token.                                                                                                                           |
-| Open VSX            | `publish-extension.yml` | The namespace's [trusted publishers](https://open-vsx.org/user-settings/trusted-publishers); `ovsx publish --trusted-publishing` exchanges the token for a publishing token.                                         |
+| VS Code Marketplace | `publish-extension.yml` | The `awalsh128` publisher's trusted publishers; the publish action exchanges the token.                                                                                                                              |
+| Open VSX            | `publish-extension.yml` | The namespace's [trusted publishers](https://open-vsx.org/user-settings/trusted-publishers); the publish action exchanges the token for a publishing token.                                                          |
 
 Run a dry run of the matching workflow after changing the release configuration. A dry run checks
 the configuration but does not publish.
