@@ -65,7 +65,7 @@
     "refreshlock": "npm i --package-lock-only"
   },
   "devDependencies": {
-    "@commitlint/cli": "^21.2.4",
+    "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.4",
     "@eslint/js": "^10.0.1",
     "@octokit/rest": "^22.0.1",
@@ -78,7 +78,7 @@
     "@types/js-yaml": "^4.0.9",
     "@types/mocha": "^10.0.10",
     "@types/mustache": "^4.2.6",
-    "@types/node": "^22.20.5",
+    "@types/node": "^22.20.7",
     "@types/sinon": "^22.0.2",
     "@types/vscode": "~1.100.0",
     "@vscode-elements/elements": "^2.5.1",
@@ -89,7 +89,7 @@
     "chai-as-promised": "^8.0.2",
     "esbuild": "^0.28.2",
     "escape-html": "^1.0.3",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-plugin-functional": "^10.0.1",
     "eslint-plugin-mocha": "^12.0.2",
     "eslint-plugin-simple-import-sort": "^14.0.0",
@@ -106,7 +106,7 @@
     "tsx": "^4.23.15",
     "typedoc": "^0.28.20",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.72.2"
+    "typescript-eslint": "^8.74.0"
   },
   "overrides": {
     "glob": ">=14.0.3",
